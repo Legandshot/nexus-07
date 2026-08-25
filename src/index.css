@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --neon-cyan: #00f0ff;
+  --neon-red: #ff0044;
+  --neon-purple: #9d4edd;
+  --neon-amber: #ffaa00;
+  --bg-dark: #02050c;
+  --panel-bg: rgba(6, 12, 26, 0.82);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-dark);
+  color: #c9e2f5;
+  font-family: 'Share Tech Mono', monospace;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Custom Cyberpunk Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 240, 255, 0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.35);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.7);
+}
+
+/* Cyber Bevel Panels */
+.cyber-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.7), inset 0 0 15px rgba(0, 240, 255, 0.04);
+  position: relative;
+}
+
+.cyber-panel-combat {
+  background: rgba(28, 6, 12, 0.88) !important;
+  border-color: rgba(255, 0, 68, 0.45) !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255, 0, 68, 0.12) !important;
+}
+
+.cyber-panel-awakened {
+  background: rgba(8, 22, 35, 0.9) !important;
+  border-color: rgba(0, 255, 200, 0.5) !important;
+  box-shadow: 0 0 25px rgba(0, 255, 200, 0.25), inset 0 0 20px rgba(0, 240, 255, 0.15) !important;
+}
+
+/* Corner Cut Accents */
+.corner-cut {
+  clip-path: polygon(
+    0 10px,
+    10px 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
+}
+
+.corner-cut-tl-br {
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+/* Cyber Corner Markers */
+.cyber-panel::before,
+.cyber-panel::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+}
+
+.cyber-panel::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--neon-cyan);
+  border-left: 2px solid var(--neon-cyan);
+}
+
+.cyber-panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--neon-cyan);
+  border-right: 2px solid var(--neon-cyan);
+}
+
+.cyber-panel-combat::before,
+.cyber-panel-combat::after {
+  border-color: var(--neon-red) !important;
+}
+
+/* Scanlines overlay */
+.scanlines-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0, 0, 0, 0.35) 50%,
+    rgba(0, 0, 0, 0.35)
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+/* CRT Screen Curvature Simulation */
+.crt-screen {
+  position: relative;
+}
+.crt-screen::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 40;
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+}
+
+.crt-curve {
+  box-shadow: inset 0 0 100px rgba(0,0,0,0.85);
+}
+
+/* Cyber Glitch Effect */
+@keyframes cyber-glitch {
+  0% { transform: translate(0) }
+  20% { transform: translate(-3px, 3px) }
+  40% { transform: translate(-3px, -3px) }
+  60% { transform: translate(3px, 3px) }
+  80% { transform: translate(3px, -3px) }
+  100% { transform: translate(0) }
+}
+
+.animate-glitch {
+  animation: cyber-glitch 0.2s cubic-bezier(.25, .46, .45, .94) both;
+}
+
+/* Radar Sweep */
+@keyframes radar-sweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.radar-sweep {
+  animation: radar-sweep 4s linear infinite;
+}
+
+/* Neon Text Glows */
+.text-glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.7), 0 0 18px rgba(0, 240, 255, 0.4);
+}
+.text-glow-red {
+  text-shadow: 0 0 8px rgba(255, 0, 68, 0.8), 0 0 20px rgba(255, 0, 68, 0.5);
+}
+.text-glow-purple {
+  text-shadow: 0 0 8px rgba(157, 78, 221, 0.8), 0 0 20px rgba(157, 78, 221, 0.5);
+}
+.text-glow-amber {
+  text-shadow: 0 0 8px rgba(255, 170, 0, 0.8), 0 0 20px rgba(255, 170, 0, 0.5);
+}
+
+/* Hologram Grid Background */
+.cyber-grid-bg {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+}
